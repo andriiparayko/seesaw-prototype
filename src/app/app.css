@@ -1,0 +1,379 @@
+:root {
+  --bg: #4f6fad;
+  --toolbar: #95a5c4;
+  --button: #f4f4f4;
+  --button-border: #c9ccd3;
+  --button-text: #3a3a3a;
+  --primary: #4f6fad;
+  --focus: #ffbf47;
+  --danger: #d9534f;
+  --negative: #d9534f;
+  --positive: #5a9e3a;
+  --radius: 4px;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color: #1d1d1f;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app__main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 2.4rem;
+  background: var(--toolbar);
+}
+
+.toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 3vw, 3.25rem);
+  flex-wrap: wrap;
+}
+
+.toolbar__phase {
+  color: #2b3550;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Buttons */
+.button {
+  min-width: 7.75rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--button-border);
+  border-radius: 2px;
+  background: var(--button);
+  color: var(--button-text);
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 12%);
+  transition:
+    background 120ms,
+    transform 60ms;
+}
+
+.toolbar .button {
+  width: 8rem;
+  min-height: 3.1rem;
+}
+
+.button:hover:not(:disabled) {
+  background: #fff;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.button--primary:hover:not(:disabled) {
+  background: #3f5c96;
+}
+
+.button--ghost {
+  background: transparent;
+  box-shadow: none;
+}
+
+.button--small {
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+/* Canvas host */
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+/* Dialog */
+.dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 30%);
+}
+
+.dialog::backdrop {
+  background: rgb(20 30 55 / 45%);
+}
+
+.dialog__form {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.5rem;
+}
+
+.dialog__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.dialog__actions .button {
+  min-width: 6rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.field__label {
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field__input {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #b9bdc7;
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.field__input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field__error {
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.choice--negative {
+  color: var(--negative);
+}
+
+.choice--positive {
+  color: var(--positive);
+}
+
+.choice__hint {
+  color: #777;
+  font-size: 0.85em;
+}
+
+/* Completion */
+.completion {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.9rem 1.6rem;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 92%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.completion h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.completion p {
+  margin: 0;
+}
+
+/* Researcher panel */
+.dev-panel {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.dev-panel__toggle {
+  padding: 0.25rem 0.6rem;
+  border: none;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 25%);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dev-panel__body {
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+.dev-panel__stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.2rem 1rem;
+  margin: 0 0 0.6rem;
+}
+
+.dev-panel__stats dt {
+  color: #555;
+}
+
+.dev-panel__stats dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.dev-panel__actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Accessibility helpers */
+.visually-hidden,
+.visually-hidden-until-focus:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.visually-hidden-until-focus:focus-within {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  left: 0.75rem;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  border-radius: 6px;
+  background: #fff;
+}
+
+@media (max-width: 720px) {
+  .toolbar {
+    padding: 0.6rem;
+  }
+
+  .toolbar .button {
+    width: auto;
+    min-height: 2.6rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* The scale is wide by nature: suggest landscape on narrow portrait screens. */
+.rotate-hint {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 600px) {
+  .rotate-hint {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    translate: -50% 0;
+    display: block;
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 85%);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
